@@ -58,6 +58,15 @@ STEM_CACHE_FILE = Path(__file__).resolve().parent.parent / "data" / "stem_cache.
 _stem_cache = json.loads(STEM_CACHE_FILE.read_text(encoding="utf-8")) if STEM_CACHE_FILE.exists() else {}
 
 
+# Kata yang salah di-stem oleh Sastrawi. Sastrawi mengubah "perpajakan" menjadi "paja",
+# sehingga dokumen yang menulis "perpajakan" tidak cocok dengan query "pajak".
+# Daftar ini diperiksa sebelum Sastrawi dan sebelum cache.
+STEM_EXCEPTIONS = {
+    "perpajakan": "pajak",
+    "perpajakannya": "pajak",
+}
+
+
 def save_stem_cache():
     STEM_CACHE_FILE.write_text(json.dumps(_stem_cache, ensure_ascii=False, sort_keys=True), encoding="utf-8")
 
@@ -90,6 +99,8 @@ def stem_word(word):
     # Token berisi angka atau garis bawah ("pasal_21", "2023") tidak di-stem.
     if any(char.isdigit() for char in word) or "_" in word:
         return word
+    if word in STEM_EXCEPTIONS:
+        return STEM_EXCEPTIONS[word]
     if word not in _stem_cache:
         _stem_cache[word] = _stemmer.stem(word)
     return _stem_cache[word]

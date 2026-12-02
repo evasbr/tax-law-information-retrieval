@@ -203,8 +203,10 @@ st.session_state.setdefault("method", "VSM")
 st.session_state.setdefault("top_k", 5)
 
 with tab_search:
-    col_query, col_method, col_k = st.columns([6, 3, 1.6], vertical_alignment="bottom")
+    col_query, col_button, col_method, col_k = st.columns([5, 1, 3, 1.6], vertical_alignment="bottom")
     query = col_query.text_input("Query", key="query", placeholder="contoh: pph pasal 22 impor")
+    # Pencarian juga berjalan saat Enter ditekan; tombol ini menjalankan pencarian dengan query di kolom.
+    col_button.button("Cari", type="primary", width="stretch")
     # segmented_control bisa dikosongkan dengan klik ulang; kalau kosong, pakai nilai awal.
     method = col_method.segmented_control("Metode", ["VSM", "Boolean", "Bandingkan"], key="method") or "VSM"
     top_k = col_k.segmented_control("Top-k", [5, 10], key="top_k") or 5

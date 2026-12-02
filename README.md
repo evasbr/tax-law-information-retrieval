@@ -38,6 +38,7 @@ Tanpa file cache itu, stemming Sastrawi butuh sekitar 30–45 detik.
 
 - **Teks yang diindeks adalah judul ditambah isi.** Isi berupa bagian "Tentang" dan "Menimbang" dari setiap peraturan.
 - **Singkatan pajak dinormalisasi.** Contohnya "PPh" menjadi "pajak penghasilan", dan "PPh 22" menjadi "pajak penghasilan pasal_22". Daftar lengkapnya ada di `TAX_ABBREVIATIONS` di `ir/preprocess.py`.
+- **Dua kata dikecualikan dari stemming Sastrawi.** Sastrawi mengubah "perpajakan" menjadi "paja", jadi "perpajakan" dan "perpajakannya" langsung dipetakan ke "pajak" (`STEM_EXCEPTIONS` di `ir/preprocess.py`).
 - **Rumus bobot adalah TF x IDF.** TF adalah jumlah kemunculan kata, dan IDF = log10(N/DF).
 - **Skor sama diurutkan berdasarkan ID dokumen.** Ini aturan tie-breaking, supaya urutan hasil selalu sama.
 - **Boolean tidak memberi skor bertingkat.** Semua dokumen yang cocok bernilai 1 dan diurutkan berdasarkan ID.
