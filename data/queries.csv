@@ -1,0 +1,13 @@
+qid,query,boolean_query
+Q01,bea meterai atas dokumen,meterai AND dokumen
+Q02,pajak penghasilan final umkm peredaran bruto tertentu,peredaran bruto tertentu
+Q03,pph pasal 22 impor barang,pph 22
+Q04,pengajuan keberatan dan banding pajak,keberatan OR banding
+Q05,ppn atas impor barang,ppn AND impor
+Q06,nik sebagai npwp wajib pajak orang pribadi,npwp AND nik
+Q07,faktur pajak elektronik,faktur AND elektronik
+Q08,pajak bumi dan bangunan objek pajak,pbb
+Q09,penagihan pajak dengan surat paksa,penagihan AND paksa
+Q10,insentif pajak pandemi covid,insentif AND covid
+Q11,pengembalian kelebihan pembayaran pajak,pengembalian AND kelebihan
+Q12,persetujuan penghindaran pajak berganda,penghindaran AND berganda
