@@ -85,8 +85,3 @@ Hasil rata-rata atas 12 query:
 
 1. Upload folder ini ke repo GitHub. File `data/stem_cache.json` ikut di-commit supaya aplikasi cepat terbuka.
 2. Buka share.streamlit.io, pilih repo tersebut, lalu isi main file dengan `app.py`.
-
-## Penggunaan AI
-
-Kode dan pengumpulan dataset dibantu oleh Claude (asisten AI).
-Draf penilaian relevansi di `data/qrels.csv` juga dibuat dengan bantuan AI berdasarkan judul peraturan, lalu diperiksa oleh kelompok.
